@@ -1,6 +1,7 @@
+import ArtworkGallery from "@/components/ArtworkGallery";
+
 export const metadata = { title: "Eksplorasi Karya" };
 
-// Galeri dibuat di Fase 3.
-export default function ExplorePage() {
-  return <h1 className="text-[32px] font-extrabold tracking-tight sm:text-[40px]">Eksplorasi Karya</h1>;
+export default function ExplorePage({ searchParams }) {
+  return <ArtworkGallery title="Eksplorasi Karya" basePath="/karya" searchParams={searchParams} />;
 }

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { ChevronDown, LogOut } from "lucide-react";
 import { signOut } from "@/actions/auth";
+import { useDismiss } from "@/lib/useDismiss";
 import Avatar from "./Avatar";
 
 export default function UserMenu({ name }) {
@@ -10,23 +11,7 @@ export default function UserMenu({ name }) {
   const rootRef = useRef(null);
   const triggerRef = useRef(null);
 
-  useEffect(() => {
-    if (!open) return;
-    const onPointerDown = (event) => {
-      if (!rootRef.current.contains(event.target)) setOpen(false);
-    };
-    const onKeyDown = (event) => {
-      if (event.key !== "Escape") return;
-      setOpen(false);
-      triggerRef.current.focus();
-    };
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open]);
+  useDismiss(open, setOpen, rootRef, triggerRef);
 
   return (
     <div ref={rootRef} className="relative">
