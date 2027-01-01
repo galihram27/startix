@@ -44,3 +44,6 @@ next-env.d.ts
 # catatan kerja lokal
 /PLAN.md
 /CLAUDE.md
+
+# media contoh, tidak dibagikan lewat repositori
+/docs/seed/media/
